@@ -37,12 +37,17 @@
           <td>메모리에 최대 10분. 자동 알림 문구는 사용자 PC 에만.</td></tr>
       <tr><td>Gmail</td>
           <td>보낸 사람·제목·날짜·라벨·크기. 본문은 사용자가 그 메일(또는 대화 1개)을 보겠다고 승인한 경우에만 화면에 표시.</td>
-          <td>메일함 정리 기능을 위해 메일 번호·보낸 사람(이름·주소)·크기·날짜·라벨·분류 결과를 사용자 PC 에 저장 (제목·본문은 저장하지 않음).
+          <td>메일함 정리 기능을 위해 메일 번호·보낸 사람(이름·주소)·크기·날짜·라벨·분류 결과를 사용자 PC 에 저장 (이 정리 자료에는 제목·본문을 저장하지 않음).
               본문·첨부파일은 저장하지 않으며, HTML 메일의 외부 이미지·스크립트는 불러오지 않습니다.</td></tr>
     </tbody>
   </table>
-  <p>Google 로그인 정보(갱신 토큰)는 사용자 PC 의 Windows 자격 증명 관리자에만 보관합니다. 모든 데이터는 사용자 PC 에만 있으며
-     개발자나 다른 사람에게 보내지 않고, 판매·광고에 쓰지 않습니다.</p>
+  <p><strong>Daily Note·주간 보고서</strong>: 사용자가 저장을 승인하면 일정 제목·시간, 할 일 제목·기한, 중요 메일 후보의 보낸 사람·제목이
+     사용자의 Google Drive 문서에 기록될 수 있습니다 (메일 본문은 넣지 않음). 이 문서 폴더는 민감 등급(B)으로 두어 외부 AI 로 보내지 않습니다.</p>
+  <p><strong>그 밖에 사용자 PC 에 저장하는 것</strong>: AI 분석 질문과 답변, 사용자가 입력한 결정·메모, 발신자별 정리 설정과 메일 정리·되돌리기 기록
+     (메일 번호·라벨), 자동 알림(일정·할 일 제목, 중요 메일의 보낸 사람), 앱 설정. AI 답변에는 사용자가 전송을 승인한 문서의 내용이 들어갈 수 있습니다.
+     대화창의 실행 대기 계획은 메모리에만 두고 앱을 다시 켜면 사라집니다.</p>
+  <p>Google 로그인 정보(갱신 토큰)는 사용자 PC 의 Windows 자격 증명 관리자에만 보관합니다. Daily Note 등 사용자의 Google Drive 에 저장한 문서와
+     4번에 적은 전송을 빼면 데이터는 사용자 PC 에만 있으며, 개발자나 다른 사람에게 보내지 않고, 판매·광고에 쓰지 않습니다.</p>
 </section>
 
 <section>
@@ -50,6 +55,9 @@
   <ul>
     <li>일정 등록·변경·삭제, 할 일 등록·완료·변경·삭제, 메일 발송, 메일 정리(읽음 표시·보관·라벨·휴지통 이동)는
         <strong>바뀔 내용을 미리보기로 보여 주고 사용자가 승인했을 때 1번만</strong> 실행합니다. 승인은 1회용이며 다시 쓸 수 없습니다.</li>
+    <li>승인은 화면의 버튼으로 하거나, 일정·할 일의 개별 변경과 Daily Note·주간 보고서 저장은 대화창에 "이대로 등록해줘"처럼 말해서 할 수 있습니다.
+        말로 하는 승인은 바로 앞에 보여 준 미리보기에만 적용되고, 삭제는 "삭제해줘"처럼 뜻이 분명한 말이 필요합니다. 이 판단에는 외부 AI 를 쓰지 않습니다.
+        메일 발송·메일 정리·반복 일정 전체 변경이나 삭제·여러 건 한꺼번에 변경은 확인 체크와 버튼으로만 승인합니다.</li>
     <li>메일 영구 삭제와 휴지통 비우기 기능은 없습니다. 휴지통 이동·보관·라벨 변경은 앱에서 되돌릴 수 있습니다.</li>
     <li>Drive 에는 앱이 만든 폴더·보고서·Daily Note 만 만들고 고칩니다. Daily Note 는 앱이 쓰는 영역만 고치고, 사용자가 직접 쓴 영역은 고치지 않습니다.</li>
     <li>예약된 자동 작업은 조회와 사용자 PC 안의 알림만 합니다. 메일 발송·메일 이동·일정/할 일 변경을 자동으로 하지 않습니다.</li>
@@ -64,9 +72,23 @@
     <li><strong>Second Brain 문서 발췌</strong>: 일반 등급(C)으로 분류된 문서에서 고른 문단만, 실제로 보낼 글 전체를 미리보기로 보여 주고
         사용자가 그 실행에 대해 승인한 경우에만 보냅니다. 접근 금지(A)·민감(B)·미분류 자료는 보내지 않습니다.</li>
     <li><strong>Gmail·Calendar·Tasks 내용은 외부 AI 로 보내지 않습니다.</strong> (메일 AI 요약·답장은 가상 메일로만 동작하며 실제 메일에는 꺼져 있습니다.)</li>
-    <li>사용자가 입력한 자연어 명령 문장은, 사용자가 'AI 해석'을 고르고 보낼 글을 확인·승인한 경우 ChatGPT 로 보낼 수 있습니다.
-        전화번호·이메일 등 연락처 형식은 가리고, 주민등록번호·카드·계좌·환자번호 형식이 있으면 보내지 않습니다.</li>
   </ul>
+  <h3>사용자가 입력한 문장을 외부 AI 로 보내는 경우</h3>
+  <ul>
+    <li><strong>개인 비서 명령 문장 — 직접 승인</strong>: 대부분의 명령은 AI 없이 사용자 PC 안의 규칙으로 처리합니다. 사용자가 'AI 해석'을 고르면 보낼 글 전체를
+        미리보기로 보여 주고, 사용자가 승인한 경우에만 ChatGPT 로 1회 보냅니다. 전화번호·이메일 등 연락처 형식은 가리고,
+        주민등록번호·카드·계좌·환자번호 형식이 발견되면 보내지 않습니다.</li>
+    <li><strong>개인 비서 명령 문장 — 자동 해석</strong>: 사용자가 '자동 AI 해석 사용' 설정을 켜 둔 동안에는, 규칙으로 알아듣지 못한 명령 문장을
+        <strong>건별 확인 없이 자동으로</strong> ChatGPT 에 1회 보낼 수 있습니다. 일정·할 일·메일·기록 같은 일반 업무 낱말이 있는 200자 이하 한 줄이고,
+        인용문·긴 숫자·의료·금융·인증·개인 식별 등 민감한 낱말이 발견되지 않은 문장만 대상이며, 그 밖에는 자동으로 보내지 않습니다.
+        명령 문장만 보내고 메일·일정·할 일·문서의 내용은 덧붙이지 않습니다. 이 설정은 개인 비서 대화 화면에서 언제든 끌 수 있고, 끄면 자동으로 보내지 않습니다.</li>
+    <li><strong>자동 탐지의 한계</strong>: 민감정보 확인은 정해진 낱말과 형식을 찾는 방식이라 완전하지 않습니다. 사람 이름, 내부 사정, 돌려 말한 표현은
+        찾지 못하고 보낼 수 있습니다. 명령 문장에 민감한 내용을 쓰지 않거나 자동 해석을 끄는 것이 안전합니다.</li>
+    <li><strong>AI 분석 질문과 첨부</strong>: 사용자가 AI 분석을 실행하면 입력한 질문은 ChatGPT 와 Gemini 로, 웹 검색을 승인하면 검색어는 검색 서비스로 보냅니다.
+        사용자가 직접 첨부한 파일의 발췌와 이미지는 보낼 내용을 확인하고 승인한 경우에만 보냅니다.</li>
+  </ul>
+  <p>AI 해석의 결과는 실행 계획일 뿐이며, 앱이 허용된 기능인지 검사합니다. 조회는 사용자 PC 에서 실행하고,
+     Google 데이터를 바꾸는 작업은 3번의 미리보기와 승인을 그대로 거칩니다.</p>
   <p>보낸 내용을 각 AI 서비스가 어떻게 보관·처리하는지는 OpenAI·Google 의 약관과 사용자 계정 설정을 따르며, 이 앱이 통제하지 않습니다.
      이 앱은 Google 사용자 데이터를 AI 모델 학습에 쓰지 않습니다.</p>
 </section>
@@ -84,9 +106,12 @@
   <h2>6. 삭제와 연결 해제</h2>
   <ul>
     <li>앱의 연결·권한 화면에서 서비스별로 연결을 해제할 수 있습니다. 해제하면 사용자 PC 의 로그인 정보가 지워집니다
-        (Google Drive 연결 해제는 Google 에 권한 철회도 요청합니다).</li>
+        (Google Drive 연결 해제는 Google 에 권한 철회도 요청하며, 이때 같은 앱의 다른 Google 서비스 연결도 함께 끊길 수 있습니다.
+        Calendar·Tasks·Gmail 연결 해제는 사용자 PC 의 로그인 정보만 지우므로, Google 쪽 허용까지 없애려면 아래 화면에서 직접 철회해야 합니다).</li>
+    <li>연결을 해제해도 이미 사용자 PC 에 저장된 메일 분석 자료·알림·실행 기록은 남습니다. 메일 분석 자료는 앱 화면에서 지울 수 있습니다.</li>
     <li>Google 계정의 <a href="https://myaccount.google.com/connections" rel="noopener noreferrer">타사 연결 관리</a> 화면에서 언제든 이 앱의 접근을 직접 철회할 수 있습니다.</li>
-    <li>사용자 PC 에 저장된 자료는 앱 데이터 폴더를 지우면 모두 삭제됩니다. 임시 문서 보관(24시간)과 메모리 보관(10분)은 시간이 지나면 자동으로 지워집니다.</li>
+    <li>사용자 PC 에 저장된 자료는 앱 데이터 폴더와 사용자가 만든 백업 파일을 지우면 삭제됩니다. 로그인 정보는 폴더가 아니라
+        Windows 자격 증명 관리자에 있으므로 연결 해제로 따로 지워야 합니다. 임시 문서 보관(24시간)과 메모리 보관(10분)은 시간이 지나면 자동으로 지워집니다.</li>
     <li>앱이 사용자 Drive 에 만든 보고서·Daily Note 는 사용자 Drive 에 남으며, 사용자가 Drive 에서 직접 지울 수 있습니다.</li>
   </ul>
 </section>
@@ -102,11 +127,16 @@
   <ul>
     <li>Personal app used only by its developer, running locally (127.0.0.1). No developer server, analytics or ads. Google data is never sold or sent to the developer.</li>
     <li>Data read: Drive file metadata in one user-chosen folder and documents the user approves; Calendar events; Tasks; Gmail headers, and message bodies only when the user opens them.
-        Stored only on the user's PC (Gmail: message IDs, sender, size, date, labels, category — no subject or body). Tokens are kept in Windows Credential Manager.</li>
-    <li>Changes (events, tasks, sending mail, labels/archive/trash) happen only after the user previews and approves each change. No permanent deletion of mail.</li>
+        Stored only on the user's PC (Gmail cleanup index: message IDs, sender, size, date, labels, category — no subject or body).
+        With the user's approval, a Daily Note or weekly report saved to the user's own Drive may include event titles, task titles, and sender and subject of important mail. Tokens are kept in Windows Credential Manager.</li>
+    <li>Changes (events, tasks, sending mail, labels/archive/trash) happen only after the user previews and approves each change, by button or, for some single changes, by a clear typed confirmation. No permanent deletion of mail.</li>
     <li>External AI: only excerpts of user-approved, non-sensitive Drive documents are sent, after the user previews and approves the exact text, to ChatGPT or Gemini run through the user's own subscriptions.
-        Gmail, Calendar and Tasks content is not sent to external AI. Google user data is not used to train AI models by this app.</li>
-    <li>Revoke access at any time in the app or at Google Account → Third-party connections. Deleting the app data folder removes all local data.</li>
+        Gmail, Calendar and Tasks content is not sent to external AI.</li>
+    <li>Typed commands: if the user turns on automatic AI interpretation, a short general command that local rules cannot understand may be sent once to ChatGPT
+        without asking each time. Only the command text is sent. Sensitive-data detection is rule-based and cannot catch everything. The user can turn this off at any time.
+        Questions the user submits for AI analysis are sent to ChatGPT and Gemini. Google user data is not used to train AI models by this app.</li>
+    <li>Revoke access at any time in the app or at Google Account → Third-party connections. Deleting the app data folder and any backups removes local data;
+        sign-in tokens are removed by disconnecting each service in the app.</li>
   </ul>
 </section>
 </main>
