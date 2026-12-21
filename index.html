@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Council Second Brain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AI Council Second Brain</h1>
+  <p class="sub">개인용 데스크톱 애플리케이션 안내 · Personal desktop application</p>
+  <nav><a href="index.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용 안내</a></nav>
+</header>
+<main>
+<section>
+  <h2>이 앱은 무엇인가요</h2>
+  <p>AI Council Second Brain 은 개발자 한 사람이 <strong>자기 PC 에서 자기 Google 계정으로만</strong> 쓰는 개인용 프로그램입니다.
+     일반에 배포하거나 판매하지 않으며, 다른 사람의 계정 연결을 받지 않습니다.</p>
+  <p>프로그램은 사용자 PC 안에서만 실행되는 로컬 웹 화면(127.0.0.1)으로 동작합니다. 개발자가 운영하는 서버는 없고,
+     Google 데이터는 개발자에게 전송되지 않습니다.</p>
+</section>
+<section>
+  <h2>주요 기능</h2>
+  <ul>
+    <li><strong>AI 교차검증</strong> — 사용자가 구독한 ChatGPT(공식 Codex CLI)와 Gemini(공식 Antigravity CLI)가 같은 질문을 검토하고 결론을 정리합니다.</li>
+    <li><strong>Second Brain (Google Drive)</strong> — 사용자가 지정한 Drive 폴더의 파일 목록을 보고, 사용자가 고르고 승인한 문서만 읽어 분석에 참고합니다. 분석 보고서·Daily Note 를 사용자의 Drive 폴더에 저장합니다.</li>
+    <li><strong>개인 비서 (Google Calendar · Tasks · Gmail)</strong> — 일정·할 일·메일을 조회하고, 사용자가 미리보기로 확인하고 승인한 경우에만 일정 등록·할 일 변경·메일 발송·메일 정리(보관·라벨·휴지통 이동)를 합니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>Google 데이터를 요청하는 이유</h2>
+  <table>
+    <thead><tr><th>서비스</th><th>권한</th><th>쓰는 곳</th></tr></thead>
+    <tbody>
+      <tr><td>Google Drive</td><td>drive.metadata.readonly · drive.readonly</td><td>Second Brain 폴더의 파일 목록 보기, 사용자가 승인한 문서 내용 읽기</td></tr>
+      <tr><td>Google Drive</td><td>drive.file</td><td>앱이 만든 폴더·보고서·Daily Note 만 만들고 고치기 (사용자가 만든 다른 파일은 수정하지 않음)</td></tr>
+      <tr><td>Google Calendar</td><td>calendarlist.readonly · events.readonly · events.owned</td><td>캘린더·일정 조회, 승인한 일정 등록·변경·삭제 (본인 소유 캘린더만)</td></tr>
+      <tr><td>Google Tasks</td><td>tasks.readonly · tasks</td><td>할 일 조회, 승인한 할 일 등록·완료·변경·삭제</td></tr>
+      <tr><td>Gmail</td><td>gmail.modify</td><td>메일 조회·검색, 승인한 메일만 본문 보기, 승인한 메일 발송, 승인한 메일 정리(읽음 표시·보관·라벨·휴지통 이동과 되돌리기). 영구 삭제는 하지 않습니다.</td></tr>
+    </tbody>
+  </table>
+  <p>자세한 처리 방식은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p>
+</section>
+<section>
+  <h2>개발자 연락처</h2>
+  <p>이메일: <span class="contact"><a href="mailto:laiconcil1221@gmail.com">laiconcil1221@gmail.com</a></span></p>
+</section>
+<section lang="en">
+  <h2>English summary</h2>
+  <p>AI Council Second Brain is a personal desktop application used only by its developer with the developer's own Google account.
+     It runs locally on the developer's PC (127.0.0.1) and has no server; Google user data is not sent to the developer or sold.
+     It uses Google Drive, Calendar, Tasks and Gmail to show the user's own data and to make changes only after the user previews and approves each change.
+     See the <a href="privacy.html">Privacy Policy</a>.</p>
+</section>
+</main>
+<footer><p>최종 수정 2026-12-21</p></footer>
+</body>
+</html>
