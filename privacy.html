@@ -54,13 +54,24 @@
   <h2>3. Google 데이터를 바꾸는 경우</h2>
   <ul>
     <li>일정 등록·변경·삭제, 할 일 등록·완료·변경·삭제, 메일 발송, 메일 정리(읽음 표시·보관·라벨·휴지통 이동)는
-        <strong>바뀔 내용을 미리보기로 보여 주고 사용자가 승인했을 때 1번만</strong> 실행합니다. 승인은 1회용이며 다시 쓸 수 없습니다.</li>
+        <strong>바뀔 내용을 미리보기로 보여 주고 사용자가 승인했을 때 1번만</strong> 실행합니다. 승인은 1회용이며 다시 쓸 수 없습니다.
+        단, 사용자가 '메일 자동 정리' 를 직접 켠 경우의 메일 정리는 아래 '메일 자동 정리' 항목에 따릅니다.</li>
     <li>승인은 화면의 버튼으로 하거나, 일정·할 일의 개별 변경과 Daily Note·주간 보고서 저장은 대화창에 "이대로 등록해줘"처럼 말해서 할 수 있습니다.
         말로 하는 승인은 바로 앞에 보여 준 미리보기에만 적용되고, 삭제는 "삭제해줘"처럼 뜻이 분명한 말이 필요합니다. 이 판단에는 외부 AI 를 쓰지 않습니다.
-        메일 발송·메일 정리·반복 일정 전체 변경이나 삭제·여러 건 한꺼번에 변경은 확인 체크와 버튼으로만 승인합니다.</li>
+        메일 발송·메일 정리·반복 일정 전체 변경이나 삭제·여러 건 한꺼번에 변경은 확인 체크와 버튼으로만 승인합니다.
+        사용자가 직접 켠 메일 자동 정리만 예외입니다.</li>
     <li>메일 영구 삭제와 휴지통 비우기 기능은 없습니다. 휴지통 이동·보관·라벨 변경은 앱에서 되돌릴 수 있습니다.</li>
     <li>Drive 에는 앱이 만든 폴더·보고서·Daily Note 만 만들고 고칩니다. Daily Note 는 앱이 쓰는 영역만 고치고, 사용자가 직접 쓴 영역은 고치지 않습니다.</li>
     <li>예약된 자동 작업은 조회와 사용자 PC 안의 알림만 합니다. 메일 발송·메일 이동·일정/할 일 변경을 자동으로 하지 않습니다.</li>
+    <li><strong>메일 자동 정리 (기본 꺼짐)</strong>: 사용자가 설정 화면에서 정책을 확인하고 직접 켠 경우에만 적용되며, 설정에서 언제든 끌 수 있습니다.
+        켜 둔 동안에는 사용자가 "메일함 정리해줘" 처럼 정리를 명령할 때마다 건별 미리보기 없이 그 명령을 실행합니다.
+        <strong>정해진 시각에 저절로 실행되거나 사용자가 명령하지 않은 메일 정리·삭제는 하지 않습니다.</strong>
+        대상은 사용자가 정리를 허용한 발신자의 6개월 넘은 광고(휴지통 이동), 반복 뉴스레터와 자동 알림(보관), 스팸함 메일(휴지통 이동)뿐이며,
+        자동 정리는 보관과 휴지통 이동만 합니다 (읽음 표시·라벨 변경은 하지 않음).
+        정책을 정하지 않은 발신자, 별표·중요 표시 메일, 의료·금융·계약·주문 등 보호 대상, 분류가 불확실한 메일, 대용량 첨부가 있는 메일은 처리하지 않습니다.
+        한 번의 명령에 휴지통 이동 900통·보관 100통, 하루 휴지통 이동 2,500통까지이며, 실행 직전 최신 상태를 다시 확인하고,
+        끝나면 결과를 보여 주고 되돌릴 수 있습니다. 영구 삭제와 휴지통 비우기는 하지 않습니다.
+        휴지통으로 옮긴 메일은 Gmail 이 30일 뒤 자동으로 영구 삭제할 수 있습니다. 명령을 알아듣고 대상을 고르는 데 외부 AI 를 쓰지 않습니다.</li>
   </ul>
 </section>
 
@@ -129,7 +140,9 @@
     <li>Data read: Drive file metadata in one user-chosen folder and documents the user approves; Calendar events; Tasks; Gmail headers, and message bodies only when the user opens them.
         Stored only on the user's PC (Gmail cleanup index: message IDs, sender, size, date, labels, category — no subject or body).
         With the user's approval, a Daily Note or weekly report saved to the user's own Drive may include event titles, task titles, and sender and subject of important mail. Tokens are kept in Windows Credential Manager.</li>
-    <li>Changes (events, tasks, sending mail, labels/archive/trash) happen only after the user previews and approves each change, by button or, for some single changes, by a clear typed confirmation. No permanent deletion of mail.</li>
+    <li>Changes (events, tasks, sending mail, labels/archive/trash) happen only after the user previews and approves each change, by button or, for some single changes, by a clear typed confirmation. No permanent deletion of mail.
+        Exception: if the user personally turns on automatic mail cleanup (off by default, can be turned off at any time), each cleanup command the user gives is carried out without a per-item preview,
+        only archiving or trashing old ads, repeated newsletters/notices and spam from senders the user allowed, never protected, uncertain or large-attachment mail, within fixed limits, with undo. It never runs on a schedule by itself.</li>
     <li>External AI: only excerpts of user-approved, non-sensitive Drive documents are sent, after the user previews and approves the exact text, to ChatGPT or Gemini run through the user's own subscriptions.
         Gmail, Calendar and Tasks content is not sent to external AI.</li>
     <li>Typed commands: if the user turns on automatic AI interpretation, a short general command that local rules cannot understand may be sent once to ChatGPT
@@ -140,6 +153,6 @@
   </ul>
 </section>
 </main>
-<footer><p>시행일·최종 수정 2026-12-21</p></footer>
+<footer><p>시행일·최종 수정 2026-12-22</p></footer>
 </body>
 </html>
